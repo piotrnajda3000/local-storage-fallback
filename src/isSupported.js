@@ -9,6 +9,10 @@ function hasStorage(name) {
     storage.removeItem(TEST_KEY);
     return true;
   } catch (e) {
+    // Storage is supported but the quota has been exceeded
+    if (e instanceof Error && e.name === "QuotaExceededError") {
+      return true;
+    }
     return false;
   }
 }
